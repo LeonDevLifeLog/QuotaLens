@@ -2,7 +2,7 @@
   "color": [
     {
       "name": "start_window_background",
-      "value": "#F5F6F7"
+      "value": "#F7F7F8"
     },
     {
       "name": "surface",
@@ -10,35 +10,51 @@
     },
     {
       "name": "ink",
-      "value": "#17191B"
+      "value": "#242529"
     },
     {
       "name": "secondary",
-      "value": "#60656B"
+      "value": "#63656E"
     },
     {
       "name": "track",
-      "value": "#E9EBEE"
+      "value": "#E9EAED"
     },
     {
       "name": "accent",
-      "value": "#087F68"
+      "value": "#216DCF"
     },
     {
       "name": "wash",
-      "value": "#E4F5EF"
+      "value": "#EAF2FF"
     },
     {
       "name": "low",
-      "value": "#A65608"
+      "value": "#AD5904"
     },
     {
       "name": "critical",
-      "value": "#C12F3B"
+      "value": "#C33648"
     },
     {
       "name": "reverse",
       "value": "#FFFFFF"
+    },
+    {
+      "name": "line",
+      "value": "#E1E2E5"
+    },
+    {
+      "name": "rail",
+      "value": "#F1F1F3"
+    },
+    {
+      "name": "shadow",
+      "value": "#100F172A"
+    },
+    {
+      "name": "focus",
+      "value": "#91B9EE"
     }
   ]
 }

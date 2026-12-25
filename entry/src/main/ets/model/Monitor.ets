@@ -1,8 +1,8 @@
 import { common } from '@kit.AbilityKit';
 import { preferences } from '@kit.ArkData';
 import { formBindingData, formProvider } from '@kit.FormKit';
-import { http } from '@kit.NetworkKit';
-import { Reading, parseReading, clock, left, message, periodName, resetText } from './Quota';
+import { newKey, queryCodex, startCommand, stopCommand } from './Codex';
+import { Reading, clock, left, message, periodName, resetText } from './Quota';
 
 export function cardData(data: Reading): formBindingData.FormBindingData {
   const now = Date.now();
@@ -37,35 +37,11 @@ async function publish(data: Reading, target: string): Promise<void> {
   }
 }
 
-async function queryBridge(key: string): Promise<Reading> {
-  if (!key) return new Reading('pair');
-  const req = http.createHttp();
-  const headers: Record<string, string> = { 'Authorization': `Bearer ${key}` };
-  const options: http.HttpRequestOptions = {
-    method: http.RequestMethod.GET, header: headers, usingCache: false, usingProxy: false,
-    maxRedirects: 0, connectTimeout: 1800, readTimeout: 14500, maxLimit: 16384,
-    expectDataType: http.HttpDataType.STRING
-  };
-  try {
-    const res = await req.request('http://127.0.0.1:41637/v1/quota', options);
-    if (res.responseCode === 401) return new Reading('denied');
-    if (res.responseCode !== 200 || typeof res.result !== 'string') return new Reading('invalid');
-    try {
-      return parseReading(res.result);
-    } catch {
-      return new Reading('invalid');
-    }
-  } catch {
-    return new Reading('offline');
-  } finally {
-    req.destroy();
-  }
-}
-
 // UIAbilities in the same process share a request, one timer and a single reading.
-// A FormExtension can also refresh independently with the saved local pairing code.
+// A FormExtension can also refresh independently with the same local credential.
 export class Monitor {
   private static timer: number = -1;
+  private static lastPoll: number = 0;
   private static visible: number = 0;
   private static pending?: Promise<Reading>;
   private static current: Reading = new Reading('loading');
@@ -79,14 +55,39 @@ export class Monitor {
     }
   }
 
-  static async setKey(ctx: common.Context, key: string): Promise<void> {
-    if (key !== '' && !new RegExp('^[a-f0-9]{16}$').test(key)) throw new Error('invalid key');
-    const store = Monitor.prefs(ctx);
+  private static saved(ctx: common.Context): string {
     try {
-      store.putSync('code', key);
+      const key = Monitor.prefs(ctx).getSync('capability', '') as string;
+      return /^[0-9a-f]{64}$/.test(key) ? key : '';
+    } catch {
+      throw new Error('cannot read connection');
+    }
+  }
+
+  static async command(ctx: common.Context, stop: boolean): Promise<string> {
+    let key = Monitor.saved(ctx);
+    if (!key) {
+      if (stop) throw new Error('not configured');
+      key = newKey();
+      try {
+        const store = Monitor.prefs(ctx);
+        store.putSync('capability', key);
+        store.deleteSync('code');
+        await store.flush();
+      } catch {
+        throw new Error('cannot persist connection');
+      }
+    }
+    return stop ? stopCommand(key) : startCommand(key);
+  }
+
+  static async forget(ctx: common.Context): Promise<void> {
+    try {
+      const store = Monitor.prefs(ctx);
+      store.deleteSync('capability');
       await store.flush();
     } catch {
-      throw new Error('cannot save pairing');
+      throw new Error('cannot forget connection');
     }
     await Monitor.refresh(ctx);
   }
@@ -94,13 +95,15 @@ export class Monitor {
   static async refresh(ctx: common.Context, formId: string = ''): Promise<void> {
     let key = '';
     try {
-      key = Monitor.prefs(ctx).getSync('code', '') as string;
+      key = Monitor.saved(ctx);
     } catch {
-      key = '';
+      key = 'storage';
     }
     if (!Monitor.pending || key !== Monitor.activeKey) {
       Monitor.activeKey = key;
-      Monitor.pending = queryBridge(key).catch((): Reading => new Reading('offline'));
+      Monitor.lastPoll = Date.now();
+      Monitor.pending = key === 'storage' ? Promise.resolve(new Reading('storage')) :
+        queryCodex(key).catch((): Reading => new Reading('offline'));
     }
     const task = Monitor.pending;
     if (Monitor.visible > 0) AppStorage.setOrCreate('syncing', true);
@@ -122,10 +125,16 @@ export class Monitor {
   static show(ctx: common.Context): void {
     Monitor.visible++;
     AppStorage.setOrCreate('reading', Monitor.current);
+    Monitor.refresh(ctx);
     if (Monitor.visible === 1) {
       const appCtx = ctx.getApplicationContext();
-      Monitor.refresh(appCtx);
-      Monitor.timer = setInterval(() => { Monitor.refresh(appCtx); }, 60000);
+      Monitor.timer = setInterval(() => {
+        const status = Monitor.current.status;
+        const retry = status === 'offline' || status === 'timeout';
+        if (status !== 'pair' && (retry || Date.now() - Monitor.lastPoll >= 60000)) {
+          Monitor.refresh(appCtx);
+        }
+      }, 5000);
     }
   }
 

@@ -4,12 +4,6 @@ export interface QuotaPeriod {
   reset: number;
 }
 
-interface BridgeResult {
-  status: string;
-  time?: number;
-  windows?: QuotaPeriod[];
-}
-
 export class Reading {
   status: string = 'pair';
   time: number = 0;
@@ -20,40 +14,17 @@ export class Reading {
   }
 }
 
-export function parseReading(raw: string): Reading {
-  const data = JSON.parse(raw) as BridgeResult;
-  if (['auth', 'cli', 'timeout', 'upstream', 'unavailable'].includes(data.status)) {
-    return new Reading(data.status);
-  }
-  if (data.status !== 'ok' || !data.time || !Number.isSafeInteger(data.time) ||
-    Math.abs(data.time - Date.now()) > 120000 || !Array.isArray(data.windows) ||
-    data.windows.length < 1 || data.windows.length > 2) {
-    return new Reading('invalid');
-  }
-  const result = new Reading('ok');
-  for (const p of data.windows) {
-    if (!p || !Number.isFinite(p.used) || p.used < 0 || p.used > 100 ||
-      !Number.isSafeInteger(p.minutes) || p.minutes < 0 || !Number.isSafeInteger(p.reset) ||
-      p.reset < 0 || p.reset > 100000000000000) {
-      return new Reading('invalid');
-    }
-    result.periods.push(p);
-  }
-  result.time = data.time;
-  return result;
-}
-
 export function message(status: string): string {
   switch (status) {
-    case 'pair': return '等待本机配对';
-    case 'denied': return '配对码已失效';
+    case 'pair': return '连接 Codex CLI';
+    case 'denied': return '连接凭据不匹配';
     case 'auth': return '请重新登录 Codex';
-    case 'cli': return '请检查 Codex CLI';
+    case 'storage': return '无法读取本机设置';
     case 'timeout': return '查询超时';
     case 'unavailable': return '账号未提供额度';
     case 'upstream': return '暂时无法查询 Codex';
     case 'invalid': return '额度数据异常';
-    case 'offline': return '本机服务未连接';
+    case 'offline': return '等待 Codex CLI';
     case 'ok': return '已同步';
     default: return '正在同步';
   }
