@@ -77,9 +77,9 @@ struct Floating {
     Column() {
       Row() {
         Row({ space: 7 }) {
-          Image($r('app.media.mark')).width(25).height(25)
-          Text(this.compact ? this.summary() : 'Codex · 剩余').fontSize(this.compact ? 14 : 16)
-            .fontWeight(FontWeight.Bold).fontColor($r('app.color.ink')).maxLines(1).minFontSize(11).layoutWeight(1)
+          Image($r('app.media.mark')).width(21).height(21)
+          Text(this.compact ? this.summary() : 'Codex  /  剩余').fontSize(this.compact ? 13 : 15)
+            .fontWeight(FontWeight.Medium).fontColor($r('app.color.ink')).maxLines(1).minFontSize(11).layoutWeight(1)
         }.layoutWeight(1).height(38).onTouch((e: TouchEvent) => {
           if (e.type === TouchType.Down) {
             this.movePanel();
@@ -96,16 +96,18 @@ struct Floating {
         } })
       }.width('100%')
       if (!this.compact) {
+        Divider().color($r('app.color.line'))
         Meters({ small: true })
+        Divider().color($r('app.color.line'))
         Row() {
           Text(this.notice || (!this.pinned ? '未置顶' : this.sizeError ? '系统限制窗口尺寸' :
             this.syncing ? '正在同步' : this.reading.time ? `${clock(this.reading.time)} 更新` : 'Codex CLI'))
             .fontSize(12).fontColor($r('app.color.secondary')).layoutWeight(1).maxLines(1)
-          Button('打开余量').fontSize(13).fontColor($r('app.color.accent')).height(32)
+          Button('打开余量', { type: ButtonType.Normal }).borderRadius(6).fontSize(13).fontColor($r('app.color.accent')).height(30)
             .backgroundColor($r('app.color.wash')).onClick(() => { this.openMain(); })
         }.width('100%')
       }
-    }.width('100%').height('100%').padding({ left: 16, right: 12, top: 10, bottom: 12 })
+    }.width('100%').height('100%').padding({ left: 16, right: 14, top: 6, bottom: 10 })
     .justifyContent(this.compact ? FlexAlign.Center : FlexAlign.SpaceBetween).backgroundColor($r('app.color.surface'))
   }
 }

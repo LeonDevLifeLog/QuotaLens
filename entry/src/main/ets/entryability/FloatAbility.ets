@@ -5,7 +5,7 @@ export async function resizePanel(win: window.Window, compact: boolean): Promise
   try {
     const ui = win.getUIContext();
     const w = Math.round(ui.vp2px(338));
-    const h = Math.round(ui.vp2px(compact ? 64 : 238));
+    const h = Math.round(ui.vp2px(compact ? 56 : 218));
     try {
       await win.setWindowLimits({ minWidth: w, maxWidth: w, minHeight: h, maxHeight: h });
     } catch {

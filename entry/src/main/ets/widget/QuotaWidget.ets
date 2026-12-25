@@ -3,7 +3,7 @@ let quotaStorage = new LocalStorage();
 @Entry(quotaStorage)
 @Component
 struct QuotaWidget {
-  @LocalStorageProp('statusText') statusText: string = '等待本机配对';
+  @LocalStorageProp('statusText') statusText: string = '连接 Codex CLI';
   @LocalStorageProp('count') count: number = 0;
   @LocalStorageProp('labelA') labelA: string = '';
   @LocalStorageProp('labelB') labelB: string = '';
@@ -22,7 +22,7 @@ struct QuotaWidget {
       Row({ space: 8 }) {
         Text(second ? this.labelB : this.labelA).fontSize(13).fontWeight(FontWeight.Medium).fontColor($r('app.color.ink'))
         Text(second ? this.resetB : this.resetA).fontSize(11).fontColor($r('app.color.secondary')).layoutWeight(1).maxLines(1)
-        Text(this.remaining(second) < 0 ? '待更新' : `${this.remaining(second)}%`).fontSize(19).fontWeight(FontWeight.Bold)
+        Text(this.remaining(second) < 0 ? '待更新' : `${this.remaining(second)}%`).fontSize(this.count === 1 ? 26 : 18).fontWeight(FontWeight.Bold)
           .fontColor($r('app.color.ink'))
       }.width('100%')
       Progress({ value: this.remaining(second) < 0 ? 0 : this.remaining(second), total: 100, type: ProgressType.Linear })
@@ -34,8 +34,9 @@ struct QuotaWidget {
   build() {
     Column() {
       Row({ space: 6 }) {
-        Image($r('app.media.mark')).width(24).height(24)
-        Text('Codex · 剩余').fontSize(15).fontWeight(FontWeight.Bold).fontColor($r('app.color.ink'))
+        Image($r('app.media.mark')).width(20).height(20)
+        Text('Codex').fontSize(15).fontWeight(FontWeight.Bold).fontColor($r('app.color.ink'))
+        Text('剩余').fontSize(12).fontColor($r('app.color.secondary'))
         Blank()
         if (this.count > 0) {
           Text(this.statusText).fontSize(11).fontColor($r('app.color.secondary'))
@@ -45,20 +46,24 @@ struct QuotaWidget {
         }.width(32).height(32).justifyContent(FlexAlign.Center).accessibilityText('刷新额度')
         .onClick(() => { postCardAction(this, { action: 'message', params: { method: 'refresh' } }); })
       }.width('100%')
+      Divider().color($r('app.color.line'))
       if (this.count === 0) {
         Column({ space: 5 }) {
           Text(this.statusText).fontSize(17).fontWeight(FontWeight.Medium).fontColor($r('app.color.ink'))
-          Text('轻触打开余量').fontSize(12).fontColor($r('app.color.secondary'))
+          Text('打开余量查看连接').fontSize(12).fontColor($r('app.color.secondary'))
         }.layoutWeight(1).justifyContent(FlexAlign.Center)
       } else {
         this.quotaRow(false)
         if (this.count > 1) {
           this.quotaRow(true)
         } else {
-          Blank().height(4)
+          if (this.leftA >= 0) {
+            Text(`已用 ${Math.round((100 - this.leftA) * 10) / 10}%`).fontSize(12)
+              .fontColor($r('app.color.secondary')).width('100%')
+          }
         }
       }
-    }.width('100%').height('100%').padding({ top: 8, bottom: 16, left: 16, right: 16 })
+    }.width('100%').height('100%').padding({ top: 8, bottom: 13, left: 16, right: 16 })
     .justifyContent(FlexAlign.SpaceBetween).backgroundColor($r('app.color.surface'))
     .onClick(() => { postCardAction(this, { action: 'router', abilityName: 'EntryAbility' }); })
   }
