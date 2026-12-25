@@ -1,0 +1,7 @@
+{"forms":[{
+  "name":"QuotaWidget", "displayName":"$string:form_label", "description":"$string:module_desc",
+  "src":"./ets/widget/QuotaWidget.ets", "uiSyntax":"arkts", "isDynamic":true,
+  "window":{"designWidth":720,"autoDesignWidth":true}, "colorMode":"auto",
+  "isDefault":true, "defaultDimension":"2*4", "supportDimensions":["2*4"],
+  "updateEnabled":true, "updateDuration":1
+}]}

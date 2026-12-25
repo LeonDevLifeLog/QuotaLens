@@ -1,0 +1,35 @@
+/node_modules
+/oh_modules
+/local.properties
+/.idea
+**/build
+/.hvigor
+.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+**/.test
+/.appanalyzer
+# Local IDE and assistant state
+/.deveco/
+/.bitfun/
+node_modules/
+oh_modules/
+.env
+.env.*
+*.log
+
+# Copy build-profile.json5.example to build-profile.json5 on a fresh checkout.
+# DevEco writes local signing credentials into the root profile.
+/build-profile.json5
+*.p12
+*.p7b
+*.cer
+*.csr
+*.pem
+*.key
+*.keystore
+*.jks
+*.hap
+*.app
+*.hqf
