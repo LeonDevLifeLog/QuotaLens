@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#101A35"/>
+      <stop offset="36%" stop-color="#152542"/>
+      <stop offset="76%" stop-color="#223354"/>
+      <stop offset="100%" stop-color="#263858"/>
+    </linearGradient>
+    <linearGradient id="air" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#283774" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#283774" stop-opacity="0.48"/>
+    </linearGradient>
+    <radialGradient id="haze" cx="62%" cy="65%" r="61%">
+      <stop offset="0%" stop-color="#9B84CB" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#9B84CB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="40%" stop-color="#A8C8FF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#A8C8FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#776C9A"/>
+      <stop offset="60%" stop-color="#595C90"/>
+      <stop offset="100%" stop-color="#424D7C"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#666EB0"/>
+      <stop offset="60%" stop-color="#424E88"/>
+      <stop offset="100%" stop-color="#283966"/>
+    </linearGradient>
+    <linearGradient id="rock" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#393E7B"/>
+      <stop offset="60%" stop-color="#2E3972"/>
+      <stop offset="100%" stop-color="#485888"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E4EFFF"/>
+      <stop offset="60%" stop-color="#BCCFF8"/>
+      <stop offset="100%" stop-color="#7C94D4"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#758CD0"/>
+      <stop offset="100%" stop-color="#5166A6"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#31386F"/>
+      <stop offset="100%" stop-color="#394D7D"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1D2C5A"/>
+      <stop offset="100%" stop-color="#253965"/>
+    </linearGradient>
+    <linearGradient id="pine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#101D40"/>
+      <stop offset="100%" stop-color="#162850"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#sky)"/>
+  <rect x="260" width="140" height="400" fill="url(#air)"/>
+  <rect x="260" width="140" height="400" fill="url(#haze)"/>
+  <circle cx="323" cy="192" r="62" fill="url(#halo)"/>
+  <circle cx="272" cy="135" r="1.5" fill="#F1F6FF" fill-opacity="0.85"/>
+  <path fill="#F2FAFF" d="M305 114l1 4 3 1-3 1-1 4-1-4-3-1 3-1Z"/>
+  <circle cx="346" cy="141" r="1.2" fill="#F1F6FF" fill-opacity="0.85"/>
+  <circle cx="381" cy="106" r="0.9" fill="#F1F6FF" fill-opacity="0.85"/>
+  <circle cx="373" cy="215" r="1.5" fill="#F1F6FF" fill-opacity="0.85"/>
+  <circle cx="287" cy="233" r="1" fill="#F1F6FF" fill-opacity="0.85"/>
+  <path fill="#F2FAFF" d="M393 166l1 4 3 1-3 1-1 4-1-4-3-1 3-1Z"/>
+  <circle cx="269" cy="186" r="0.9" fill="#F1F6FF" fill-opacity="0.85"/>
+  <circle cx="364" cy="120" r="1.5" fill="#F1F6FF" fill-opacity="0.85"/>
+  <circle cx="333" cy="104" r="1" fill="#F1F6FF" fill-opacity="0.85"/>
+  <circle cx="323" cy="192" r="32" fill="#FFF6DE" fill-opacity="1"/>
+  <circle cx="335" cy="185" r="27" fill="#D7E6FA" fill-opacity="0.45"/>
+  <path fill="#D9EAFF" fill-opacity="0.14" d="M270 209Q304 203 316 206L339 209Z M338 181Q368 179 378 175L400 173V180Z M294 249Q369 238 400 239L369 244Z"/>
+  <path fill="url(#far)" d="M0 338Q64 352 139 338L201 329L236 323L269 313L282 297L292 295L314 272L331 275L356 269L370 259L380 261L400 248V400H0Z"/>
+  <path fill="url(#ice)" d="M144 365L226 339L257 320L272 314L283 306L292 290L302 285L310 272L321 279L328 291L352 295L386 274L400 264V400H144Z"/>
+  <path fill="url(#snow)" d="M272 314L283 306L292 290L302 285L310 272L321 279L328 291L314 282L315 292L309 285L299 302L301 294Z"/>
+  <path fill="url(#rock)" d="M183 375L257 339L276 334L301 317L320 299L325 285L333 281L345 259L351 256L361 231L367 238L374 255L383 260L393 276L400 279V400H183Z"/>
+  <path fill="url(#ice)" d="M183 375L257 339L276 334L301 317L320 299L325 285L333 281L345 259L351 256L361 231L356 278L345 298L343 315L312 350Z"/>
+  <path fill="url(#snow)" d="M268 338L301 317L320 299L325 285L333 281L345 259L351 256L361 231L367 238L374 255L383 260L393 276L400 279V291L388 279L392 290L374 271L365 254L360 279L356 271L348 290L336 306L340 288L329 300L322 315L309 322L315 312L294 330Z"/>
+  <path fill="url(#shade)" d="M361 231L367 238L374 255L383 260L393 276L400 279V291L388 279L392 290L374 271L365 254L360 279L356 271Z M351 256L343 279L326 292L333 281L345 259Z M369 274L385 296L389 307L400 316L384 310Z"/>
+  <path fill="url(#spine)" d="M359 282L369 311L393 337L368 323L352 301Z M340 310L316 338L338 323Z"/>
+  <path fill="url(#snow)" d="M332 306L323 325L300 339L316 326Z M349 270L345 283L339 288Z"/>
+  <path fill="url(#spine)" d="M0 351Q86 371 163 353L211 352L251 346L282 339L297 341L321 335L345 325L354 325L384 306L400 302V400H0Z"/>
+  <path fill="#C5DEFF" fill-opacity="0.08" d="M171 372L349 342L301 355L370 349L292 368Z"/>
+  <path fill="url(#blue)" d="M0 373L42 382Q116 392 184 372L214 371L274 356L300 357L329 351L349 342L363 343L390 330L400 328V400H0Z"/>
+  <path fill="url(#pine)" d="M102 400L192 391L231 383L254 384L311 369L331 368L366 354L400 349V400Z"/>
+  <path fill="#101D40" d="M304.0 362.0L305.2 367.6L304.5 367.3L306.3 370.8L305.1 370.3L306.9 374.2L305.3 373.5L304.7 377.0L303.3 377.0L302.9 373.5L301.7 374.2L303.1 370.3L302.1 370.8L303.3 367.3L302.6 367.6Z"/>
+  <path fill="#101D40" d="M319.0 354.0L320.9 362.2L319.9 361.7L321.5 366.9L320.1 366.1L323.6 371.9L321.1 370.8L319.7 375.0L318.3 375.0L317.3 370.8L315.2 371.9L317.6 366.1L316.0 366.9L318.3 361.7L317.4 362.2Z"/>
+  <path fill="#101D40" d="M327.0 358.0L328.3 363.2L327.6 362.9L328.7 366.2L327.8 365.7L329.1 369.3L328.0 368.6L327.7 372.0L326.3 372.0L325.8 368.6L324.3 369.3L326.0 365.7L324.9 366.2L326.5 362.9L325.9 363.2Z"/>
+  <path fill="#101D40" d="M339.0 342.0L341.2 350.5L340.0 350.0L341.8 355.2L340.3 354.5L343.7 360.2L341.2 359.2L344.0 365.5L341.3 364.1L339.7 369.0L338.3 369.0L336.2 364.1L332.9 365.5L337.2 359.2L335.1 360.2L337.4 354.5L335.6 355.2L338.2 350.0L337.2 350.5Z"/>
+  <path fill="#101D40" d="M346.0 346.0L347.5 352.9L346.7 352.5L348.8 356.9L347.3 356.2L349.5 361.0L347.6 360.1L346.7 364.0L345.3 364.0L344.7 360.1L343.1 361.0L344.9 356.2L343.7 356.9L345.2 352.5L344.2 352.9Z"/>
+  <path fill="#101D40" d="M357.0 330.0L359.4 341.2L358.1 340.5L361.5 347.5L359.1 346.4L362.1 354.1L359.4 352.6L365.0 361.0L360.7 359.2L357.7 365.0L356.3 365.0L354.0 359.2L350.4 361.0L354.1 352.6L350.8 354.1L355.3 346.4L353.3 347.5L355.7 340.5L354.1 341.2Z"/>
+  <path fill="#101D40" d="M367.0 337.0L369.5 346.5L368.1 345.9L370.2 352.0L368.5 351.1L370.9 357.7L368.8 356.4L367.7 361.0L366.3 361.0L364.8 356.4L362.1 357.7L365.2 351.1L363.1 352.0L366.1 345.9L365.0 346.5Z"/>
+  <path fill="#101D40" d="M379.0 318.0L382.7 332.3L380.7 331.4L383.7 340.3L381.2 338.9L386.9 348.7L382.7 346.8L387.4 357.5L382.9 355.1L379.7 362.0L378.3 362.0L374.3 355.1L368.8 357.5L376.0 346.8L372.5 348.7L376.3 338.9L373.2 340.3L377.6 331.4L376.0 332.3Z"/>
+  <path fill="#101D40" d="M387.0 336.0L388.7 344.2L387.8 343.7L390.3 348.9L388.5 348.1L391.2 353.9L388.9 352.8L387.7 357.0L386.3 357.0L385.4 352.8L383.6 353.9L385.7 348.1L384.2 348.9L386.0 343.7L384.9 344.2Z"/>
+  <path fill="#101D40" d="M396.0 326.0L398.2 336.2L397.0 335.6L400.1 341.9L397.9 340.9L400.7 347.9L398.1 346.6L403.3 354.2L399.4 352.5L396.7 358.0L395.3 358.0L393.2 352.5L390.0 354.2L393.4 346.6L390.3 347.9L394.4 340.9L392.6 341.9L394.8 335.6L393.4 336.2Z"/>
+</svg>

@@ -13,15 +13,19 @@
 # Local IDE and assistant state
 /.deveco/
 /.bitfun/
+.codex/
 node_modules/
 oh_modules/
 .env
 .env.*
+auth.json
 *.log
 
 # Copy build-profile.json5.example to build-profile.json5 on a fresh checkout.
 # DevEco writes local signing credentials into the root profile.
 /build-profile.json5
+signing/
+*.pfx
 *.p12
 *.p7b
 *.cer
@@ -30,6 +34,14 @@ oh_modules/
 *.key
 *.keystore
 *.jks
+
+# Local databases and build artifacts
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+dist/
+*.har
 *.hap
 *.app
 *.hqf

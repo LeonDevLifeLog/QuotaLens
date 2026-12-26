@@ -7,6 +7,7 @@ export interface QuotaPeriod {
 export class Reading {
   status: string = 'pair';
   time: number = 0;
+  plan: string = '';
   periods: QuotaPeriod[] = [];
 
   constructor(status: string = 'pair') {
@@ -16,7 +17,16 @@ export class Reading {
 
 export function message(status: string): string {
   switch (status) {
-    case 'pair': return '连接 Codex CLI';
+    case 'manual': return '点击刷新查看额度';
+    case 'pair': return '连接 Codex';
+    case 'file': return '读取登录文件失败';
+    case 'access': return '暂时无法激活文件授权';
+    case 'replace': return '请先解除原文件授权';
+    case 'grant': return '文件访问权限无效';
+    case 'format': return '登录文件格式不符';
+    case 'forbidden': return '访问被拒绝（403）';
+    case 'limited': return '请求过于频繁（429）';
+    case 'network': return '网络错误';
     case 'denied': return '连接凭据不匹配';
     case 'auth': return '请重新登录 Codex';
     case 'storage': return '无法读取本机设置';

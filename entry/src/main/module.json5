@@ -5,6 +5,8 @@
     "deliveryWithInstall": true, "installationFree": false, "pages": "$profile:main_pages",
     "requestPermissions": [
       { "name": "ohos.permission.INTERNET" },
+      { "name": "ohos.permission.FILE_ACCESS_PERSIST" },
+      { "name": "ohos.permission.KEEP_BACKGROUND_RUNNING" },
       { "name": "ohos.permission.WINDOW_TOPMOST" }
     ],
     "abilities": [
@@ -15,6 +17,11 @@
         "startWindowIcon": "$media:mark", "startWindowBackground": "$color:start_window_background",
         "exported": true,
         "skills": [{ "entities": ["entity.system.home"], "actions": ["ohos.want.action.home"] }]
+      },
+      {
+        "name": "TrayAbility", "srcEntry": "./ets/entryability/TrayAbility.ets",
+        "startWindowIcon": "$media:mark", "startWindowBackground": "$color:start_window_background",
+        "launchType": "singleton", "exported": false, "backgroundModes": ["taskKeeping"]
       },
       {
         "name": "FloatAbility", "srcEntry": "./ets/entryability/FloatAbility.ets",

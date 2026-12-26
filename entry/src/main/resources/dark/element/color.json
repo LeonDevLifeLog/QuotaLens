@@ -2,59 +2,79 @@
   "color": [
     {
       "name": "start_window_background",
-      "value": "#141517"
+      "value": "#0C1321"
     },
     {
       "name": "surface",
-      "value": "#202124"
+      "value": "#182437"
     },
     {
       "name": "ink",
-      "value": "#F2F2F4"
+      "value": "#F2F6FF"
     },
     {
       "name": "secondary",
-      "value": "#B1B3BC"
+      "value": "#B0C2DB"
     },
     {
       "name": "track",
-      "value": "#35363C"
+      "value": "#34465E"
     },
     {
       "name": "accent",
-      "value": "#85BAFF"
+      "value": "#8CBBFF"
     },
     {
       "name": "wash",
-      "value": "#253B57"
+      "value": "#253955"
     },
     {
       "name": "low",
-      "value": "#FFB763"
+      "value": "#FFC276"
     },
     {
       "name": "critical",
-      "value": "#FF8392"
+      "value": "#FF94A3"
     },
     {
       "name": "reverse",
-      "value": "#16171A"
+      "value": "#102744"
     },
     {
       "name": "line",
-      "value": "#393B42"
+      "value": "#304059"
     },
     {
       "name": "rail",
-      "value": "#191A1D"
+      "value": "#121E30"
     },
     {
       "name": "shadow",
-      "value": "#44000000"
+      "value": "#33040812"
     },
     {
       "name": "focus",
-      "value": "#557EBA"
+      "value": "#80AEF4"
+    },
+    {
+      "name": "skyInk",
+      "value": "#F6FAFF"
+    },
+    {
+      "name": "skySoft",
+      "value": "#CFDEF6"
+    },
+    {
+      "name": "skyGlass",
+      "value": "#66253250"
+    },
+    {
+      "name": "skyTrack",
+      "value": "#40D5E6FF"
+    },
+    {
+      "name": "skyFill",
+      "value": "#95C9FF"
     }
   ]
 }

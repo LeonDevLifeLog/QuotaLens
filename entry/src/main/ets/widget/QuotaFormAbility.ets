@@ -6,14 +6,12 @@ import { Reading } from '../model/Quota';
 export default class QuotaFormAbility extends FormExtensionAbility {
   onAddForm(want: Want): formBindingData.FormBindingData {
     const id = want.parameters?.[formInfo.FormParam.IDENTITY_KEY]?.toString() ?? '';
-    if (id && id !== '0' && id !== '-1') {
-      setTimeout(() => { Monitor.refresh(this.context, id); }, 250);
-    }
-    return cardData(new Reading(id && id !== '0' && id !== '-1' ? 'loading' : 'pair'));
+    if (!id || id === '0' || id === '-1') return cardData(new Reading('pair'));
+    return cardData(Monitor.initialForm(this.context, id));
   }
 
   onUpdateForm(formId: string): void {
-    Monitor.refresh(this.context, formId);
+    Monitor.updateForm(this.context, formId);
   }
 
   onFormEvent(formId: string, message: string): void {
