@@ -97,14 +97,43 @@ struct Floating {
     }
   }
 
+  private remaining(i: number): number {
+    const p = this.reading.periods[i];
+    return p ? left(p, Math.max(this.now, this.reading.time)) : -1;
+  }
+
+  private valueColor(n: number): Resource {
+    if (n >= 0 && n <= 10) return $r('app.color.critical');
+    if (n > 10 && n <= 25) return $r('app.color.low');
+    return $r('app.color.skyInk');
+  }
+
+  @Builder
+  dualSummary() {
+    Text() {
+      Span(`余 ${periodName(this.reading.periods[0], 0)} `)
+      Span(percent(this.remaining(0))).fontColor(this.valueColor(this.remaining(0)))
+        .fontWeight(this.remaining(0) < 0 ? FontWeight.Medium : 600)
+      Span(` · ${periodName(this.reading.periods[1], 1)} `)
+      Span(percent(this.remaining(1))).fontColor(this.valueColor(this.remaining(1)))
+        .fontWeight(this.remaining(1) < 0 ? FontWeight.Medium : 600)
+    }.fontWeight(FontWeight.Medium).fontColor($r('app.color.skyInk'))
+    .maxLines(1).minFontSize(10).maxFontSize(13).layoutWeight(1)
+    .textOverflow({ overflow: TextOverflow.Ellipsis }).accessibilityText(this.summary())
+  }
+
   @Builder
   header() {
     Row({ space: 4 }) {
       Row({ space: 7 }) {
         Image($r('app.media.mark')).width(20).height(20).draggable(false)
-        Text(this.compact ? this.summary() : 'Codex 额度').fontWeight(FontWeight.Medium)
-          .fontColor($r('app.color.skyInk')).maxLines(1).minFontSize(10).maxFontSize(this.compact ? 13 : 15)
-          .textOverflow({ overflow: TextOverflow.Ellipsis }).layoutWeight(1)
+        if (this.compact && !this.notice && this.reading.periods.length === 2) {
+          this.dualSummary()
+        } else {
+          Text(this.compact ? this.summary() : 'Codex 额度').fontWeight(FontWeight.Medium)
+            .fontColor($r('app.color.skyInk')).maxLines(1).minFontSize(10).maxFontSize(this.compact ? 13 : 15)
+            .textOverflow({ overflow: TextOverflow.Ellipsis }).layoutWeight(1)
+        }
       }.layoutWeight(1).height(40).onTouch((e: TouchEvent) => {
         if (e.type === TouchType.Down) {
           this.movePanel();

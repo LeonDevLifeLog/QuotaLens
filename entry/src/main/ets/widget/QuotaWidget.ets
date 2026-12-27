@@ -14,7 +14,19 @@ struct QuotaWidget {
   @LocalStorageProp('formWidth') formWidth: number = 0;
 
   private valid(value: number): boolean {
-    return value >= 0 && value <= 100;
+    return typeof value === 'number' && value >= 0 && value <= 100;
+  }
+
+  private remaining(second: boolean): number {
+    return second ? this.leftB : this.leftA;
+  }
+
+  private tone(value: number, bar: boolean): Resource {
+    if (this.valid(value)) {
+      if (value <= 10) return $r('app.color.critical');
+      if (value <= 25) return $r('app.color.low');
+    }
+    return bar ? $r('app.color.skyFill') : $r('app.color.skyInk');
   }
 
   private amount(value: number): string {
@@ -70,8 +82,7 @@ struct QuotaWidget {
         if (!tile) {
           Progress({ value: this.leftA, total: 100, type: ProgressType.Linear })
             .width('90%').style({ strokeWidth: 5 }).borderRadius(3).clip(true)
-            .color(this.leftA <= 10 ? $r('app.color.critical') :
-              this.leftA <= 25 ? $r('app.color.low') : $r('app.color.skyFill'))
+            .color(this.tone(this.leftA, true))
             .backgroundColor($r('app.color.skyTrack')).margin({ bottom: 6 })
         }
       } else {
@@ -86,18 +97,56 @@ struct QuotaWidget {
   }
 
   @Builder
+  periodValue(second: boolean, tile: boolean) {
+    Text(this.amount(this.remaining(second))).fontColor(this.tone(this.remaining(second), false))
+      .fontWeight(FontWeight.Bold).minFontSize(tile ? 12 : 17).maxFontSize(tile ? 18 : 31)
+      .maxLines(1).height('100%').constraintSize({ maxWidth: tile ? '60%' : '100%' })
+  }
+
+  @Builder
   period(second: boolean, tile: boolean) {
-    Column() {
-      Row({ space: 4 }) {
+    Column({ space: tile ? 2 : 3 }) {
+      if (!tile) {
         Text(second ? this.labelB : this.labelA).fontColor($r('app.color.skySoft'))
-          .minFontSize(9).maxFontSize(12).maxLines(1).layoutWeight(1)
-        Text(this.amount(second ? this.leftB : this.leftA)).fontColor($r('app.color.skyInk'))
-          .fontWeight(FontWeight.Bold).minFontSize(12).maxFontSize(tile ? 18 : 22)
-          .height('100%').maxLines(1).constraintSize({ maxWidth: '60%' })
+          .fontWeight(FontWeight.Medium).minFontSize(10).maxFontSize(13).maxLines(1).height(16)
+      }
+      Row({ space: 4 }) {
+        if (tile) {
+          Text(second ? this.labelB : this.labelA).fontColor($r('app.color.skySoft'))
+            .fontWeight(FontWeight.Medium).minFontSize(9).maxFontSize(12).maxLines(1).layoutWeight(1)
+        }
+        this.periodValue(second, tile)
       }.width('100%').layoutWeight(1)
-      Text(this.reset(second)).minFontSize(9).maxFontSize(tile ? 10 : 11).maxLines(1)
-        .fontColor($r('app.color.skySoft')).width('100%').height(14)
-    }.width('100%').layoutWeight(1)
+      // Reserve the same space for an expired period without drawing a zero-value track.
+      Row() {
+        if (this.valid(this.remaining(second))) {
+          Progress({ value: this.remaining(second), total: 100, type: ProgressType.Linear })
+            .width('100%').height(3).style({ strokeWidth: 3 }).borderRadius(2).clip(true)
+            .color(this.tone(this.remaining(second), true)).backgroundColor($r('app.color.skyTrack'))
+        }
+      }.width('100%').height(3)
+      Text(this.reset(second)).minFontSize(9).maxFontSize(tile ? 11 : 12).maxLines(1)
+        .fontColor($r('app.color.skySoft')).width('100%').height(tile ? 14 : 15)
+    }.layoutWeight(1).alignItems(HorizontalAlign.Start)
+    .width('100%').height('100%').padding({ left: tile ? 0 : 9, right: tile ? 0 : 9,
+      top: tile ? 0 : 5, bottom: tile ? 0 : 5 }).borderRadius(12)
+    .backgroundColor(tile ? Color.Transparent : $r('app.color.skyGlass'))
+  }
+
+  @Builder
+  dual(tile: boolean) {
+    if (tile) {
+      Column({ space: 4 }) {
+        this.period(false, true)
+        this.period(true, true)
+      }.width('80%').height('70%').padding({ top: 4, bottom: 4, left: 7, right: 7 })
+      .borderRadius(12).backgroundColor($r('app.color.skyGlass'))
+    } else {
+      Row({ space: 10 }) {
+        this.period(false, false)
+        this.period(true, false)
+      }.width('94.7%').height('66%')
+    }
   }
 
   @Builder
@@ -124,12 +173,7 @@ struct QuotaWidget {
         if (this.count === 1) {
           this.single(tile)
         } else if (this.count > 1) {
-          Column({ space: 3 }) {
-            this.period(false, tile)
-            this.period(true, tile)
-          }.width(tile ? '74%' : '46%').height(tile ? '65%' : '62%')
-          .padding({ top: 3, bottom: 4, left: 7, right: 7 }).borderRadius(12)
-          .backgroundColor($r('app.color.skyGlass'))
+          this.dual(tile)
         } else {
           this.empty(tile)
         }

@@ -6,11 +6,19 @@
 
 ## 界面预览
 
-以下两张图均为合成的布局预览，数据仅作示例，并非真机截图。
+以下图片均为合成的布局预览，并非真机截图，数据仅作示例。
 
 ![余量主页面布局预览](preview/overview.png)
 
 ![余量桌面卡片布局示例](preview/widgets.png)
+
+### 双周期卡片与悬浮窗
+
+2×2 卡片同时显示两个周期的剩余进度，2×4 卡片左右分栏，每栏展示一个周期。悬浮窗折叠后，仅用颜色突出余量偏低的周期。
+
+| 浅色模式（点击放大） | 深色模式（点击放大） |
+| :---: | :---: |
+| [![浅色双周期卡片与悬浮窗](preview/dual-widgets-light.png)](preview/dual-widgets-light.png) | [![深色双周期卡片与悬浮窗](preview/dual-widgets-dark.png)](preview/dual-widgets-dark.png) |
 
 ## 自行构建
 
