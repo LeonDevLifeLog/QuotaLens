@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
-    <linearGradient id="blue" x1="0%" y1="0%" x2="30%" y2="100%">
-      <stop offset="0%" stop-color="#419CFF"/>
-      <stop offset="100%" stop-color="#1256CF"/>
+    <linearGradient id="ink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#183873"/>
+      <stop offset="50%" stop-color="#101F45"/>
+      <stop offset="100%" stop-color="#080F24"/>
     </linearGradient>
   </defs>
-  <rect width="96" height="96" rx="25" fill="url(#blue)"/>
-  <circle cx="61" cy="34" r="8" fill="#FFFFFF"/>
-  <path fill="#FFFFFF" d="M11 68L39 29Q42 25 45 29L60 50L64 45Q66 42 69 46L85 68H59L42 40L36 56L44 53L33 68Z"/>
+  <rect width="1024" height="1024" rx="240" fill="url(#ink)"/>
+  <path fill="#FFFFFF" d="M648.4698 798.4698 A328 328 0 1 1 798.4698 648.4698 L702.2193 552.2193 A204 204 0 1 0 552.2193 702.2193 Z"/>
+  <path fill="#26E6D5" d="M545 627 L627 545 L851 769 L769 851 Z"/>
 </svg>

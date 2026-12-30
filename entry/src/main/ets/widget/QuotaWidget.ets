@@ -47,7 +47,7 @@ struct QuotaWidget {
 
   private description(): string {
     if (this.manualEmpty()) return '点右上刷新';
-    if (this.count === 0) return this.pairing() ? '打开余量，连接 Codex' : this.statusText;
+    if (this.count === 0) return this.pairing() ? '连接 Codex，查看剩余额度' : this.statusText;
     const first = `${this.labelA}剩余${this.amount(this.leftA)}，${this.reset(false)}`;
     return this.count > 1 ? `${first}，${this.labelB}剩余${this.amount(this.leftB)}，${this.reset(true)}` : first;
   }
@@ -152,11 +152,11 @@ struct QuotaWidget {
   @Builder
   empty(tile: boolean) {
     Column({ space: 6 }) {
-      Text(this.manualEmpty() ? '点右上刷新' : this.pairing() ? '查看余量' : this.statusText).fontWeight(FontWeight.Bold)
+      Text(this.manualEmpty() ? '点右上刷新' : this.pairing() ? $r('app.string.app_name') : this.statusText).fontWeight(FontWeight.Bold)
         .fontColor($r('app.color.skyInk')).minFontSize(12).maxFontSize(tile ? 19 : 23)
         .maxLines(this.manualEmpty() ? 1 : 2).constraintSize({ maxWidth: '100%', maxHeight: '58%' })
       if (!this.manualEmpty() && this.statusText !== '正在同步') {
-        Text(this.pairing() ? '连接 Codex  ›' : '打开余量  ›').fontWeight(FontWeight.Medium)
+        Text(this.pairing() ? '连接 Codex  ›' : $r('app.string.open_app')).fontWeight(FontWeight.Medium)
           .minFontSize(10).maxFontSize(12).maxLines(1).fontColor($r('app.color.skyInk'))
           .height(26).padding({ left: 10, right: 10 }).borderRadius(13).backgroundColor($r('app.color.skyGlass'))
       }
@@ -200,7 +200,7 @@ struct QuotaWidget {
           }.width('100%').height('100%').clip(true)
         }
       }.width('100%').height('100%').accessibilityGroup(true).accessibilityText(this.description())
-      .accessibilityDescription('打开余量')
+      .accessibilityDescription($r('app.string.open_app_hint'))
       .onClick(() => { postCardAction(this, { action: 'router', abilityName: 'EntryAbility' }); })
       Row() {
         Row() {

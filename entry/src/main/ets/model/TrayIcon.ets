@@ -77,12 +77,20 @@ async function install(ctx: common.UIAbilityContext): Promise<Binding> {
   let black: image.PixelMap | undefined;
   try {
     black = await decode(ctx, 'tray_black.svg');
+    let appName: string;
+    let openTitle: string;
+    try {
+      appName = ctx.resourceManager.getStringSync($r('app.string.app_name').id);
+      openTitle = ctx.resourceManager.getStringSync($r('app.string.open_main_window').id);
+    } catch {
+      throw new Error('Status bar string resource read failed');
+    }
     const item: statusBarManager.StatusBarItem = {
       icons: { white, black },
-      hoverTips: 'QuotaLens',
-      quickOperation: { title: 'QuotaLens', height: 24, abilityName: '' },
+      hoverTips: appName,
+      quickOperation: { title: appName, height: 24, abilityName: '' },
       statusBarGroupMenu: [[
-        { title: '打开余量', menuCode: OPEN, menuAction: { abilityName: '', notifyOnly: true } },
+        { title: openTitle, menuCode: OPEN, menuAction: { abilityName: '', notifyOnly: true } },
         { title: '刷新额度', menuCode: REFRESH, menuAction: { abilityName: '', notifyOnly: true } }
       ]]
     };

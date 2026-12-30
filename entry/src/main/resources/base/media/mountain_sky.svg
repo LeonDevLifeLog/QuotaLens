@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CBE6FB"/>
+      <stop offset="36%" stop-color="#ECF6FF"/>
+      <stop offset="76%" stop-color="#FFF0DF"/>
+      <stop offset="100%" stop-color="#FFF7EA"/>
+    </linearGradient>
+    <linearGradient id="air" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="46%" stop-color="#69B3EF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#69B3EF" stop-opacity="0.48"/>
+    </linearGradient>
+    <radialGradient id="haze" cx="84%" cy="65%" r="36%">
+      <stop offset="0%" stop-color="#FFD49D" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#FFD49D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="400" fill="url(#sky)"/>
+  <rect width="1000" height="400" fill="url(#air)"/>
+  <rect width="1000" height="400" fill="url(#haze)"/>
+</svg>

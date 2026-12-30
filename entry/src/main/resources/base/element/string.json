@@ -1,4 +1,7 @@
 {"string":[
   {"name":"module_desc","value":"查看本机 Codex 订阅的剩余额度与重置时间"},
-  {"name":"form_label","value":"Codex 剩余额度"}
+  {"name":"form_label","value":"Codex 剩余额度"},
+  {"name":"open_app","value":"打开应用"},
+  {"name":"open_app_hint","value":"打开订阅用量助手"},
+  {"name":"open_main_window","value":"打开主窗口"}
 ]}
